@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Journaling Advent Calendar</title>
+  <meta name="description" content="One envelope a day, from December 1 to December 24. Each one holds a journaling question to help you slow down, reminisce, and understand your current self deeper." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600&family=Merriweather:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FBF5EC'/%3E%3Cpath d='M32 10l18 24H14z' fill='%23235E40'/%3E%3Cpath d='M32 22l22 26H10z' fill='%231C4E34'/%3E%3Crect x='28' y='48' width='8' height='8' rx='1' fill='%237A4B32'/%3E%3Ccircle cx='32' cy='9' r='4' fill='%23D95C7A'/%3E%3Ccircle cx='26' cy='34' r='3' fill='%23A81D29'/%3E%3Ccircle cx='39' cy='40' r='3' fill='%23F7D6DD'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-viewport snowfall canvas -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle top fairy lights string -->
+  <header class="lights-bar" aria-hidden="true">
+    <svg id="fairyLights" viewBox="0 0 1440 76" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"></svg>
+  </header>
+
+  <main class="page" id="appRoot">
+    <!-- Single Illustrated Christmas Tree (Green, Red, Pink, White, Cream) -->
+    <div class="tree-scene" aria-hidden="true">
+      <svg class="christmas-tree" viewBox="0 0 320 470" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.95" />
+            <stop offset="45%" stop-color="#F7C8D4" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#F7C8D4" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="tierDark" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#276345" />
+            <stop offset="100%" stop-color="#17442E" />
+          </linearGradient>
+          <linearGradient id="tierMid" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#317553" />
+            <stop offset="100%" stop-color="#1E5238" />
+          </linearGradient>
+          <linearGradient id="tierLight" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#3A845F" />
+            <stop offset="100%" stop-color="#246042" />
+          </linearGradient>
+          <filter id="softShadow" x="-15%" y="-10%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#1A3A28" flood-opacity="0.14" />
+          </filter>
+        </defs>
+
+        <!-- Soft floor snow drift beneath tree -->
+        <ellipse cx="165" cy="442" rx="135" ry="18" fill="#FFFFFF" opacity="0.72" />
+        <ellipse cx="165" cy="446" rx="112" ry="11" fill="#F2E7D8" opacity="0.6" />
+
+        <!-- Trunk -->
+        <rect x="148" y="382" width="34" height="58" rx="4" fill="#6F4A38" />
+        <rect x="148" y="382" width="12" height="58" rx="3" fill="#5A3929" opacity="0.45" />
+
+        <!-- Tree Foliage Tiers -->
+        <g filter="url(#softShadow)">
+          <!-- Tier 5 (bottom) -->
+          <path d="M165 256 L296 392 Q299 396 293 396 L37 396 Q31 396 34 392 Z" fill="url(#tierDark)" />
+          <!-- Frosting snow accents on bottom edge -->
+          <path d="M40 393 Q70 385 95 394 Q130 387 165 394 Q205 386 240 394 Q268 386 291 393" stroke="#FFFDF9" stroke-width="4" stroke-linecap="round" opacity="0.65" />
+
+          <!-- Tier 4 -->
+          <path d="M165 198 L278 332 Q281 336 275 336 L55 336 Q49 336 52 332 Z" fill="url(#tierMid)" />
+          <path d="M58 333 Q92 325 126 334 Q165 326 204 334 Q240 326 272 333" stroke="#FFFDF9" stroke-width="3.5" stroke-linecap="round" opacity="0.6" />
+
+          <!-- Tier 3 -->
+          <path d="M165 144 L256 268 Q259 272 253 272 L77 272 Q71 272 74 268 Z" fill="url(#tierDark)" />
+          <path d="M80 269 Q116 261 154 270 Q196 261 250 269" stroke="#FFFDF9" stroke-width="3.2" stroke-linecap="round" opacity="0.58" />
+
+          <!-- Tier 2 -->
+          <path d="M165 96 L234 206 Q237 210 231 210 L99 210 Q93 210 96 206 Z" fill="url(#tierLight)" />
+          <path d="M103 207 Q138 200 165 208 Q196 200 228 207" stroke="#FFFDF9" stroke-width="2.8" stroke-linecap="round" opacity="0.55" />
+
+          <!-- Tier 1 (top) -->
+          <path d="M165 56 L212 146 Q215 150 209 150 L121 150 Q115 150 118 146 Z" fill="url(#tierMid)" />
+        </g>
+
+        <!-- Delicate Cream & Blush Garland Ribbons -->
+        <path d="M126 135 Q165 152 204 134" stroke="#FBF3E4" stroke-width="2.4" stroke-dasharray="1 0" stroke-linecap="round" opacity="0.82" />
+        <path d="M104 192 Q165 218 226 190" stroke="#F7CBD6" stroke-width="2.6" stroke-linecap="round" opacity="0.86" />
+        <path d="M84 252 Q165 284 246 250" stroke="#FFFDF9" stroke-width="2.6" stroke-linecap="round" opacity="0.82" />
+        <path d="M62 316 Q165 352 268 314" stroke="#F7CBD6" stroke-width="2.8" stroke-linecap="round" opacity="0.85" />
+        <path d="M44 374 Q165 412 286 372" stroke="#FBF3E4" stroke-width="2.8" stroke-linecap="round" opacity="0.8" />
+
+        <!-- Star Glow & Top Star (Cream / White / Soft Pink tint) — Clickable Easter Egg -->
+        <g id="treeStarBtn" class="tree-star-btn" role="button" tabindex="0" aria-label="Make a Christmas wish">
+          <circle cx="165" cy="44" r="34" fill="url(#starGlow)" class="star-halo" />
+          <path class="tree-star" d="M165 18 L171.5 34.5 L189 35.8 L175.5 47 L179.8 64 L165 54.8 L150.2 64 L154.5 47 L141 35.8 L158.5 34.5 Z" fill="#FFFDF7" stroke="#E5A2B4" stroke-width="1.5" stroke-linejoin="round" />
+        </g>
+
+        <!-- Ornaments: Red, Pink, White, Cream -->
+        <g class="ornaments">
+          <!-- Tier 1 -->
+          <circle cx="152" cy="116" r="6" fill="#B5222E" />
+          <circle cx="150" cy="114" r="1.8" fill="#FFFFFF" opacity="0.55" />
+          <circle cx="180" cy="126" r="5.5" fill="#F29EB4" />
+          <circle cx="178" cy="124" r="1.6" fill="#FFFFFF" opacity="0.65" />
+
+          <!-- Tier 2 -->
+          <circle cx="132" cy="176" r="7" fill="#FFFDF9" />
+          <circle cx="168" cy="168" r="6.5" fill="#D95C7A" />
+          <circle cx="166" cy="166" r="1.8" fill="#FFFFFF" opacity="0.55" />
+          <circle cx="198" cy="184" r="7" fill="#9E1B24" />
+          <circle cx="196" cy="182" r="2" fill="#FFFFFF" opacity="0.5" />
+
+          <!-- Tier 3 -->
+          <circle cx="114" cy="236" r="7.5" fill="#F4B2C2" />
+          <circle cx="112" cy="234" r="2" fill="#FFFFFF" opacity="0.65" />
+          <circle cx="154" cy="244" r="8" fill="#B5222E" />
+          <circle cx="151.5" cy="241.5" r="2.2" fill="#FFFFFF" opacity="0.5" />
+          <circle cx="194" cy="230" r="7" fill="#FAF0DC" />
+          <circle cx="222" cy="248" r="7.5" fill="#D95C7A" />
+          <circle cx="220" cy="246" r="2" fill="#FFFFFF" opacity="0.55" />
+
+          <!-- Tier 4 -->
+          <circle cx="94" cy="300" r="8" fill="#9E1B24" />
+          <circle cx="91.5" cy="297.5" r="2.2" fill="#FFFFFF" opacity="0.5" />
+          <circle cx="136" cy="312" r="7.5" fill="#FFFFFF" />
+          <circle cx="176" cy="296" r="8.5" fill="#F29EB4" />
+          <circle cx="173.5" cy="293.5" r="2.2" fill="#FFFFFF" opacity="0.65" />
+          <circle cx="216" cy="312" r="8" fill="#B5222E" />
+          <circle cx="213.5" cy="309.5" r="2.2" fill="#FFFFFF" opacity="0.5" />
+          <circle cx="246" cy="298" r="7" fill="#FAF0DC" />
+
+          <!-- Tier 5 -->
+          <circle cx="76" cy="366" r="8.5" fill="#F4B2C2" />
+          <circle cx="73.5" cy="363.5" r="2.3" fill="#FFFFFF" opacity="0.65" />
+          <circle cx="122" cy="372" r="9" fill="#9E1B24" />
+          <circle cx="119.5" cy="369.5" r="2.4" fill="#FFFFFF" opacity="0.5" />
+          <circle cx="166" cy="360" r="8" fill="#FFFDF9" />
+          <circle cx="208" cy="376" r="8.5" fill="#D95C7A" />
+          <circle cx="205.5" cy="373.5" r="2.3" fill="#FFFFFF" opacity="0.55" />
+          <circle cx="254" cy="364" r="8.5" fill="#B5222E" />
+          <circle cx="251.5" cy="361.5" r="2.3" fill="#FFFFFF" opacity="0.5" />
+        </g>
+
+        <!-- Twinkling Fairy Bulbs on Tree -->
+        <g class="tree-twinkles">
+          <circle class="twinkle t1" cx="166" cy="96" r="3" fill="#FFFDF8" />
+          <circle class="twinkle t2" cx="144" cy="148" r="2.8" fill="#FBD6E0" />
+          <circle class="twinkle t3" cx="186" cy="158" r="3" fill="#FFFDF8" />
+          <circle class="twinkle t1" cx="124" cy="208" r="3" fill="#FFFDF8" />
+          <circle class="twinkle t2" cx="208" cy="216" r="2.8" fill="#FBD6E0" />
+          <circle class="twinkle t3" cx="144" cy="276" r="3.2" fill="#FFFDF8" />
+          <circle class="twinkle t1" cx="192" cy="268" r="3" fill="#FBD6E0" />
+          <circle class="twinkle t2" cx="104" cy="338" r="3.2" fill="#FFFDF8" />
+          <circle class="twinkle t3" cx="234" cy="336" r="3" fill="#FBD6E0" />
+          <circle class="twinkle t1" cx="148" cy="346" r="3" fill="#FFFDF8" />
+        </g>
+
+        <!-- Gift Boxes under the Tree (Red, Pink, Green, Cream, White) -->
+        <g class="tree-gifts">
+          <!-- Left Red Gift with Cream Ribbon -->
+          <rect x="64" y="406" width="44" height="36" rx="3" fill="#A81D29" />
+          <rect x="61" y="400" width="50" height="9" rx="2" fill="#BF2432" />
+          <rect x="82" y="400" width="8" height="42" fill="#FBF3E4" />
+          <path d="M86 400 C78 390, 72 396, 82 400 M86 400 C94 390, 100 396, 90 400" stroke="#FBF3E4" stroke-width="2.6" stroke-linecap="round" fill="none" />
+
+          <!-- Blush Pink Gift with Evergreen Ribbon -->
+          <rect x="114" y="416" width="32" height="28" rx="3" fill="#F5C3D0" />
+          <rect x="112" y="411" width="36" height="7" rx="2" fill="#FAD2DC" />
+          <rect x="127" y="411" width="6" height="33" fill="#235E40" />
+          <path d="M130 411 C124 403, 119 408, 127 411 M130 411 C136 403, 141 408, 133 411" stroke="#235E40" stroke-width="2.2" stroke-linecap="round" fill="none" />
+
+          <!-- Cream White Tall Gift with Berry Pink Ribbon -->
+          <rect x="190" y="408" width="34" height="35" rx="3" fill="#FFFDF9" stroke="#E8DDD0" stroke-width="1" />
+          <rect x="188" y="403" width="38" height="7" rx="2" fill="#FBF2E6" stroke="#E8DDD0" stroke-width="1" />
+          <rect x="204" y="403" width="6" height="40" fill="#D95C7A" />
+          <path d="M207 403 C200 394, 195 399, 204 403 M207 403 C214 394, 219 399, 210 403" stroke="#D95C7A" stroke-width="2.2" stroke-linecap="round" fill="none" />
+
+          <!-- Evergreen Gift with Soft Pink Ribbon -->
+          <rect x="230" y="414" width="38" height="30" rx="3" fill="#235E40" />
+          <rect x="228" y="409" width="42" height="7" rx="2" fill="#2D7450" />
+          <rect x="246" y="409" width="6" height="35" fill="#F7C8D4" />
+          <path d="M249 409 C242 401, 237 405, 246 409 M249 409 C256 401, 261 405, 252 409" stroke="#F7C8D4" stroke-width="2.2" stroke-linecap="round" fill="none" />
+        </g>
+      </svg>
+    </div>
+
+    <!-- Top Utility Controls (left) -->
+    <div class="utility-rail">
+      <button type="button" class="chip" id="entriesBtn" aria-label="My journal entries">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+        </svg>
+        <span>MY JOURNAL ENTRIES</span>
+        <span class="badge" id="entriesCount">0</span>
+      </button>
+
+      <div class="utility-subrow">
+        <button type="button" class="chip chip-icon" id="soundBtn" aria-label="Toggle sound" aria-pressed="true" title="Sound on">
+          <svg id="soundIconOn" viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="soundIconOff" viewBox="0 0 24 24" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button type="button" class="chip chip-subtle" id="unlockToggleBtn" aria-pressed="false" title="Toggle preview mode to open any envelope">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+          </svg>
+          <span id="unlockToggleLabel">Unlock all 24</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Center Heading & Status -->
+    <section class="hero">
+      <h1 class="calendar-title">
+        <span class="sparkle" aria-hidden="true">✦</span>
+        <span>The Journaling Advent Calendar</span>
+        <span class="sparkle" aria-hidden="true">✦</span>
+      </h1>
+      <p class="calendar-subtitle">
+        One envelope a day, from December 1 to December 24. Each one holds a journaling question to help you slow down, reminisce, and understand your current self a little deeper.
+      </p>
+      <p class="status-line" id="statusLine" aria-live="polite"></p>
+      <div class="progress-pill" id="progressPill" aria-label="Journaling progress">
+        <span class="progress-text" id="progressText">0 of 24 reflections</span>
+        <span class="progress-track" aria-hidden="true"><i id="progressBar" style="width: 0%"></i></span>
+      </div>
+    </section>
+
+    <!-- Scattered Envelopes Desk -->
+    <section class="desk-shell" aria-label="Advent calendar envelopes">
+      <div class="desk" id="desk" role="list" aria-label="24 Advent calendar envelopes"></div>
+    </section>
+
+    <!-- Subtle Festive Footer -->
+    <footer class="footer">
+      <p>Your reflections stay 100% private in your browser — save any day as a keepsake PDF whenever you like.</p>
+    </footer>
+  </main>
+
+  <!-- Torn-Edge Letter Card Modal -->
+  <div class="modal-overlay" id="cardOverlay" hidden>
+    <div class="torn-card-wrap">
+      <div class="torn-card" id="tornCard" role="dialog" aria-modal="true" aria-labelledby="questionText">
+        <button type="button" class="card-close" id="cardCloseBtn" aria-label="Close">×</button>
+
+        <div class="card-meta">
+          <span class="day-pill" id="dayLabel">DAY 1 · DECEMBER 1</span>
+          <span class="saved-indicator" id="savedIndicator" hidden>✓ Saved</span>
+          <span class="meta-spacer"></span>
+          <div class="day-nav" id="dayNav">
+            <button type="button" class="nav-arrow" id="prevDayBtn" aria-label="Previous unlocked day" title="Previous unlocked day">‹</button>
+            <button type="button" class="nav-arrow" id="nextDayBtn" aria-label="Next unlocked day" title="Next unlocked day">›</button>
+          </div>
+        </div>
+
+        <h2 class="question" id="questionText"></h2>
+        <p class="direction" id="directionText"></p>
+        <p class="privacy-note">What you write here stays on your device. Nobody else ever sees it.</p>
+
+        <div class="card-actions" id="cardActions">
+          <button type="button" class="action-btn primary" id="writeBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20h9"></path>
+              <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+            <span>WRITE MY ANSWER</span>
+          </button>
+        </div>
+
+        <div class="write-area" id="writeArea" hidden>
+          <div class="textarea-wrap">
+            <textarea id="answerInput" placeholder="Write here, slowly and honestly..." aria-label="Your journal answer" rows="6"></textarea>
+            <button type="button" class="icon-btn mini" id="expandBtn" aria-label="Expand writing area" title="Expand writing area">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 3h6v6"></path>
+                <path d="M9 21H3v-6"></path>
+                <path d="M21 3l-7 7"></path>
+                <path d="M3 21l7-7"></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="write-toolbar">
+            <button type="button" class="icon-btn" id="dictateBtn" aria-label="Voice dictation" title="Dictate your answer" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <path d="M12 19v4"></path>
+              </svg>
+            </button>
+            <button type="button" class="timer-chip" id="timerBtn" aria-label="Start 5-minute reflection timer" title="Start a gentle 5-minute journaling timer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="13" r="8"></circle>
+                <polyline points="12 9 12 13 15 15"></polyline>
+                <line x1="9" y1="2" x2="15" y2="2"></line>
+              </svg>
+              <span id="timerLabel">5:00</span>
+            </button>
+            <span class="word-count" id="wordCount">0 words</span>
+            <span class="spacer"></span>
+            <button type="button" class="action-btn ghost small" id="saveAnswerBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+              <span>SAVE ANSWER</span>
+            </button>
+            <button type="button" class="action-btn primary small" id="savePdfBtn">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>SAVE PDF</span>
+            </button>
+          </div>
+
+          <div class="write-status" id="writeStatus" role="status"></div>
+          <p class="disclaimer">
+            <strong>Disclaimer:</strong> Your answers are private and saved only in this browser. Clearing site data or switching devices removes them — keep a permanent copy anytime with the <strong>Save PDF</strong> button.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unsaved Changes Confirmation Modal -->
+  <div class="modal-overlay" id="confirmOverlay" hidden>
+    <div class="soft-dialog" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h3 class="soft-title" id="confirmTitle">Before you close</h3>
+      <p class="soft-body">You have unsaved writing on this card. Would you like to save it before closing?</p>
+      <div class="soft-actions">
+        <button type="button" class="action-btn primary small" id="confirmSaveBtn">Save &amp; close</button>
+        <button type="button" class="action-btn ghost small" id="confirmKeepBtn">Keep writing</button>
+        <button type="button" class="plain-btn" id="confirmDiscardBtn">Discard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- My Journal Entries Modal -->
+  <div class="modal-overlay" id="entriesOverlay" hidden>
+    <div class="entries-panel" role="dialog" aria-modal="true" aria-labelledby="entriesHeading">
+      <button type="button" class="card-close" id="entriesCloseBtn" aria-label="Close">×</button>
+      <div class="entries-header">
+        <div>
+          <h2 id="entriesHeading">My Journal Entries</h2>
+          <p class="entries-sub" id="entriesSub">Saved privately on this device</p>
+        </div>
+        <div class="entries-header-actions">
+          <button type="button" class="action-btn ghost small" id="backupJsonBtn" title="Download a backup of your entries" hidden>
+            <span>BACKUP</span>
+          </button>
+          <button type="button" class="action-btn ghost small" id="restoreJsonBtn" title="Restore entries from a backup file">
+            <span>RESTORE</span>
+          </button>
+          <input type="file" id="restoreFileInput" accept="application/json,.json" hidden />
+          <button type="button" class="action-btn primary small" id="exportAllPdfBtn" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>EXPORT ALL PDF</span>
+          </button>
+        </div>
+      </div>
+      <div id="entriesEmpty" class="entries-empty" hidden>
+        <p>No journal entries saved yet.</p>
+        <span>Open an envelope and write your first reflection — it will appear here.</span>
+      </div>
+      <ul class="entries-grid" id="entriesGrid"></ul>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
