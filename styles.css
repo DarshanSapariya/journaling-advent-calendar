@@ -117,15 +117,15 @@ body {
   align-items: center;
 }
 
-/* ---------- Single Christmas Tree (Right Side) ---------- */
+/* ---------- Single Large Christmas Tree (Right Side) ---------- */
 .tree-scene {
   position: fixed;
-  right: -24px;
-  bottom: -6px;
-  width: clamp(230px, 23vw, 330px);
+  right: -54px;
+  bottom: -10px;
+  width: clamp(330px, 31vw, 470px);
   pointer-events: none;
-  z-index: 12;
-  opacity: 0.96;
+  z-index: 14;
+  opacity: 0.98;
 }
 
 .tree-star-btn {
@@ -134,7 +134,7 @@ body {
 }
 
 .tree-star-btn:hover .tree-star {
-  filter: drop-shadow(0 0 8px rgba(247, 200, 212, 0.95));
+  filter: drop-shadow(0 0 10px rgba(247, 200, 212, 0.98));
 }
 
 .christmas-tree {
@@ -145,7 +145,7 @@ body {
 
 .star-halo {
   animation: starPulse 3.6s ease-in-out infinite;
-  transform-origin: 165px 44px;
+  transform-origin: 220px 54px;
 }
 
 @keyframes starPulse {
@@ -351,8 +351,8 @@ body {
 /* ---------- Scattered Envelope Desk ---------- */
 .desk-shell {
   width: 100%;
-  max-width: 1180px;
-  padding-right: clamp(0px, 11vw, 150px);
+  max-width: 1220px;
+  padding-right: clamp(0px, 9vw, 130px);
   position: relative;
   z-index: 20;
   flex: 1;
@@ -364,20 +364,20 @@ body {
 .desk {
   position: relative;
   width: 100%;
-  height: 500px;
+  height: 520px;
   margin: 4px auto 12px;
 }
 
-/* Individual Envelope */
+/* Individual Envelope — Fuller Stationery Proportions like the Original */
 .envelope {
   position: absolute;
-  width: 158px;
-  height: 108px;
+  width: 186px;
+  height: 136px;
   padding: 0;
   border: none;
   background: none;
   cursor: pointer;
-  perspective: 520px;
+  perspective: 560px;
   transform-origin: center center;
   transition:
     transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -396,47 +396,48 @@ body {
 .env-body {
   position: absolute;
   inset: 0;
-  border-radius: 4px;
+  border-radius: 3px;
   overflow: hidden;
-  border: 1px solid rgba(42, 31, 31, 0.08);
+  border: 1px solid rgba(42, 31, 31, 0.085);
   box-shadow:
-    0 14px 28px -10px rgba(42, 24, 24, 0.24),
-    0 5px 12px -4px rgba(42, 24, 24, 0.14),
-    0 1px 3px rgba(42, 24, 24, 0.08);
+    0 18px 34px -12px rgba(36, 20, 20, 0.28),
+    0 7px 16px -5px rgba(36, 20, 20, 0.16),
+    0 2px 5px rgba(36, 20, 20, 0.09);
 }
 
-/* Subtle bottom fold triangles for authentic paper stationery look */
-.env-body::before,
-.env-body::after {
-  content: "";
+/* Crisp folded paper geometry (left, right, bottom envelope seams) */
+.env-folds {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
+  z-index: 1;
 }
 
-.env-body::before {
-  background: linear-gradient(to top, rgba(42, 24, 24, 0.045), transparent 55%);
-  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
-}
-
-.env-flap {
+.env-flap-wrap {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   height: 55%;
-  clip-path: polygon(0 0, 100% 0, 50% 98%);
+  filter: drop-shadow(0 3px 3px rgba(36, 20, 20, 0.11));
   transform-origin: top center;
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 2;
+}
+
+.env-flap {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 98%);
 }
 
 .env-flap::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-bottom: 1px solid rgba(42, 24, 24, 0.1);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(42, 24, 24, 0.05) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(42, 24, 24, 0.06) 100%);
 }
 
 /* Envelope Paper Variants (White, Cream, Blush Pink, Frosted Sage Green) */
@@ -444,14 +445,14 @@ body {
   background: var(--white);
 }
 .envelope.paper-white .env-flap {
-  background: #F7F3ED;
+  background: #F6F2EC;
 }
 
 .envelope.paper-cream .env-body {
-  background: #F4E8D5;
+  background: #EFE2CA;
 }
 .envelope.paper-cream .env-flap {
-  background: #EAD9BE;
+  background: #E5D4B5;
 }
 
 .envelope.paper-pink .env-body {
@@ -468,36 +469,52 @@ body {
   background: var(--green-paper-flap);
 }
 
-/* Wax Seal */
+/* Sculpted Wax Seal — Center ("Heart") of the Envelope */
 .env-seal {
   position: absolute;
-  top: 52%;
+  top: 53%;
   left: 50%;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-serif);
-  font-size: 14px;
+  font-size: 16.5px;
   font-weight: 700;
-  color: var(--cream-card);
+  letter-spacing: -0.02em;
+  color: #FFFDF9;
   z-index: 4;
   box-shadow:
-    0 3px 8px rgba(34, 15, 18, 0.28),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.24),
-    inset 0 2px 3px rgba(255, 255, 255, 0.28);
+    0 4px 10px rgba(34, 12, 16, 0.32),
+    0 1px 2px rgba(34, 12, 16, 0.22),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.28),
+    inset 0 2px 4px rgba(255, 255, 255, 0.3);
   transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.env-seal::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  border: 1.25px solid rgba(255, 253, 248, 0.34);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
 }
 
 .env-seal::after {
   content: "";
   position: absolute;
-  inset: 3.5px;
+  top: 5px;
+  left: 9px;
+  width: 12px;
+  height: 6px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 253, 248, 0.34);
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(-22deg);
   pointer-events: none;
 }
 
@@ -610,7 +627,7 @@ body {
   overflow: visible;
 }
 
-.envelope.is-chosen .env-flap {
+.envelope.is-chosen .env-flap-wrap {
   transform: rotateX(155deg);
 }
 
@@ -828,26 +845,6 @@ body {
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-}
-
-/* Subtle snowflake postage mark on top-left corner of envelopes */
-.env-stamp {
-  position: absolute;
-  top: 7px;
-  left: 9px;
-  font-size: 10px;
-  line-height: 1;
-  color: rgba(163, 27, 38, 0.26);
-  pointer-events: none;
-  z-index: 3;
-}
-
-.envelope.paper-sage .env-stamp {
-  color: rgba(33, 90, 61, 0.28);
-}
-
-.envelope.paper-pink .env-stamp {
-  color: rgba(181, 65, 94, 0.32);
 }
 
 .day-pill {
@@ -1378,13 +1375,13 @@ body {
   }
 
   .desk-shell {
-    padding-right: clamp(0px, 8vw, 90px);
+    padding-right: clamp(0px, 7vw, 85px);
   }
 
   .tree-scene {
-    width: clamp(170px, 21vw, 240px);
-    right: -34px;
-    opacity: 0.85;
+    width: clamp(240px, 27vw, 330px);
+    right: -52px;
+    opacity: 0.92;
   }
 }
 
@@ -1411,21 +1408,21 @@ body {
     top: auto !important;
     width: 100% !important;
     height: auto !important;
-    aspect-ratio: 1.45 / 1;
+    aspect-ratio: 1.36 / 1;
   }
 
   .env-seal {
-    width: 30px;
-    height: 30px;
-    font-size: 12.5px;
+    width: 34px;
+    height: 34px;
+    font-size: 13.5px;
   }
 
   .tree-scene {
     position: relative;
     right: auto;
     bottom: auto;
-    width: 170px;
-    margin: 6px auto -8px;
+    width: 240px;
+    margin: 10px auto -8px;
     order: 4;
     opacity: 1;
   }

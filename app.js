@@ -633,10 +633,11 @@
     const rand = mulberry32(20261224);
     const cols = 6;
     const rows = 4;
-    const envW = Math.min(162, Math.max(122, W * 0.155));
-    const envH = Math.round(envW * 0.68);
-    const padX = 14;
-    const padY = 14;
+    // Fuller, taller classic letter proportions matching the original site (~186x136)
+    const envW = Math.min(188, Math.max(146, W * 0.176));
+    const envH = Math.round(envW * 0.735);
+    const padX = 10;
+    const padY = 12;
     const cellW = (W - padX * 2 - envW) / (cols - 1);
     const cellH = (H - padY * 2 - envH) / (rows - 1);
 
@@ -652,17 +653,37 @@
       [slots[i], slots[j]] = [slots[j], slots[i]];
     }
 
-    // Build positions with organic jitter & gentle tilts, keeping seals legible
+    // Lush overlapping pile of envelopes with organic tilt while keeping every wax seal 100% uncovered
     const positions = [];
+    const placedCenters = [];
+
     for (let day = 1; day <= 24; day++) {
       const slot = slots[day - 1];
-      const jitterX = (rand() - 0.5) * Math.min(34, cellW * 0.34);
-      const jitterY = (rand() - 0.5) * Math.min(30, cellH * 0.36);
-      const x = Math.max(8, Math.min(W - envW - 8, padX + slot.c * cellW + jitterX));
-      const y = Math.max(8, Math.min(H - envH - 8, padY + slot.r * cellH + jitterY));
-      const rot = (rand() - 0.5) * 18; // -9deg to +9deg
+      let best = null;
+
+      for (let attempt = 0; attempt < 20; attempt++) {
+        const jitterX = (rand() - 0.5) * Math.min(46, cellW * 0.36);
+        const jitterY = (rand() - 0.5) * Math.min(28, cellH * 0.28);
+        const x = Math.max(6, Math.min(W - envW - 6, padX + slot.c * cellW + jitterX));
+        const y = Math.max(6, Math.min(H - envH - 6, padY + slot.r * cellH + jitterY));
+        const cx = x + envW / 2;
+        const cy = y + envH * 0.53;
+
+        let overlapsSeal = false;
+        for (const pc of placedCenters) {
+          if (Math.abs(cx - pc.cx) < envW * 0.58 && Math.abs(cy - pc.cy) < envH * 0.72) {
+            overlapsSeal = true;
+            break;
+          }
+        }
+        best = { x, y, cx, cy };
+        if (!overlapsSeal) break;
+      }
+
+      placedCenters.push({ cx: best.cx, cy: best.cy });
+      const rot = (rand() - 0.5) * 19; // -9.5deg to +9.5deg natural letter scatter
       const z = 10 + Math.floor(rand() * 24);
-      positions.push({ day, x, y, w: envW, h: envH, rot, z });
+      positions.push({ day, x: best.x, y: best.y, w: envW, h: envH, rot, z });
     }
     return positions;
   }
@@ -673,8 +694,8 @@
     const info = getCalendarInfo();
     const paperRand = mulberry32(1225);
 
-    const W = desk.clientWidth || 980;
-    const H = Math.max(460, Math.min(540, Math.round(W * 0.48)));
+    const W = desk.clientWidth || 1040;
+    const H = Math.max(495, Math.min(565, Math.round(W * 0.49)));
     if (!isMobile) {
       desk.style.height = `${H}px`;
     } else {
@@ -684,7 +705,7 @@
     const desktopPos = isMobile ? null : computeDesktopPositions(W, H);
     desk.innerHTML = '';
 
-    // Order on mobile: shuffled or 1..24? Shuffled makes the "Can you find it?" hunt fun everywhere!
+    // Order on mobile: shuffled so the "Can you find it?" hunt is fun everywhere
     const mobileOrder = Array.from({ length: 24 }, (_, i) => i + 1);
     const mRand = mulberry32(20261201);
     for (let i = mobileOrder.length - 1; i > 0; i--) {
@@ -733,8 +754,13 @@
 
       btn.innerHTML = `
         <span class="env-body">
-          <span class="env-flap"></span>
-          <span class="env-stamp" aria-hidden="true">❄</span>
+          <svg class="env-folds" viewBox="0 0 186 136" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 136 L93 66 L186 136" fill="rgba(42,24,24,0.032)" stroke="rgba(42,24,24,0.085)" stroke-width="1" />
+            <path d="M0 0 L68 78 M186 0 L118 78" stroke="rgba(42,24,24,0.055)" stroke-width="0.9" />
+          </svg>
+          <span class="env-flap-wrap">
+            <span class="env-flap"></span>
+          </span>
           <span class="env-check" aria-hidden="true">✓</span>
         </span>
         <span class="env-seal">${day}</span>

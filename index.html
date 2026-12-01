@@ -21,161 +21,355 @@
   </header>
 
   <main class="page" id="appRoot">
-    <!-- Single Illustrated Christmas Tree (Green, Red, Pink, White, Cream) -->
+    <!-- Single Large Pinterest-Inspired Illustrated Christmas Tree (Green, Red, Pink, White, Cream) -->
     <div class="tree-scene" aria-hidden="true">
-      <svg class="christmas-tree" viewBox="0 0 320 470" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg class="christmas-tree" viewBox="0 0 420 620" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.95" />
-            <stop offset="45%" stop-color="#F7C8D4" stop-opacity="0.45" />
-            <stop offset="100%" stop-color="#F7C8D4" stop-opacity="0" />
+            <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.98" />
+            <stop offset="40%" stop-color="#F8CCD7" stop-opacity="0.52" />
+            <stop offset="100%" stop-color="#F8CCD7" stop-opacity="0" />
           </radialGradient>
-          <linearGradient id="tierDark" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#276345" />
-            <stop offset="100%" stop-color="#17442E" />
+          <radialGradient id="lightHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFF9EB" stop-opacity="0.95" />
+            <stop offset="50%" stop-color="#F9D5DF" stop-opacity="0.4" />
+            <stop offset="100%" stop-color="#F9D5DF" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="pineDeep" x1="20%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stop-color="#255E41" />
+            <stop offset="100%" stop-color="#143D28" />
           </linearGradient>
-          <linearGradient id="tierMid" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#317553" />
-            <stop offset="100%" stop-color="#1E5238" />
+          <linearGradient id="pineMid" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stop-color="#317552" />
+            <stop offset="100%" stop-color="#1B4D34" />
           </linearGradient>
-          <linearGradient id="tierLight" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#3A845F" />
-            <stop offset="100%" stop-color="#246042" />
+          <linearGradient id="pineLight" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stop-color="#3D8761" />
+            <stop offset="100%" stop-color="#215B3E" />
           </linearGradient>
-          <filter id="softShadow" x="-15%" y="-10%" width="130%" height="130%">
-            <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#1A3A28" flood-opacity="0.14" />
+          <radialGradient id="baubleRed" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#D93B49" />
+            <stop offset="58%" stop-color="#A31B26" />
+            <stop offset="100%" stop-color="#6F0E16" />
+          </radialGradient>
+          <radialGradient id="baublePink" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#FCDCE5" />
+            <stop offset="52%" stop-color="#E67E9A" />
+            <stop offset="100%" stop-color="#B94665" />
+          </radialGradient>
+          <radialGradient id="baubleCream" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="65%" stop-color="#F7EBD6" />
+            <stop offset="100%" stop-color="#DFCBB0" />
+          </radialGradient>
+          <filter id="boughShadow" x="-12%" y="-10%" width="124%" height="128%">
+            <feDropShadow dx="0" dy="9" stdDeviation="6" flood-color="#123020" flood-opacity="0.18" />
+          </filter>
+          <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
           </filter>
         </defs>
 
-        <!-- Soft floor snow drift beneath tree -->
-        <ellipse cx="165" cy="442" rx="135" ry="18" fill="#FFFFFF" opacity="0.72" />
-        <ellipse cx="165" cy="446" rx="112" ry="11" fill="#F2E7D8" opacity="0.6" />
+        <!-- Cozy Cream & Blush Knitted Tree Skirt -->
+        <ellipse cx="220" cy="578" rx="176" ry="25" fill="#FFFDF9" opacity="0.92" />
+        <ellipse cx="220" cy="578" rx="164" ry="20" fill="none" stroke="#F4C7D3" stroke-width="2" stroke-dasharray="6 5" opacity="0.75" />
+        <ellipse cx="220" cy="582" rx="120" ry="12" fill="#EFE2CE" opacity="0.55" />
 
-        <!-- Trunk -->
-        <rect x="148" y="382" width="34" height="58" rx="4" fill="#6F4A38" />
-        <rect x="148" y="382" width="12" height="58" rx="3" fill="#5A3929" opacity="0.45" />
+        <!-- Textured Tree Trunk -->
+        <path d="M198 510 L242 510 L246 576 Q220 584 194 576 Z" fill="#6F4A39" />
+        <path d="M198 510 L214 510 L211 578 Q202 578 194 576 Z" fill="#563628" opacity="0.45" />
 
-        <!-- Tree Foliage Tiers -->
-        <g filter="url(#softShadow)">
-          <!-- Tier 5 (bottom) -->
-          <path d="M165 256 L296 392 Q299 396 293 396 L37 396 Q31 396 34 392 Z" fill="url(#tierDark)" />
-          <!-- Frosting snow accents on bottom edge -->
-          <path d="M40 393 Q70 385 95 394 Q130 387 165 394 Q205 386 240 394 Q268 386 291 393" stroke="#FFFDF9" stroke-width="4" stroke-linecap="round" opacity="0.65" />
-
-          <!-- Tier 4 -->
-          <path d="M165 198 L278 332 Q281 336 275 336 L55 336 Q49 336 52 332 Z" fill="url(#tierMid)" />
-          <path d="M58 333 Q92 325 126 334 Q165 326 204 334 Q240 326 272 333" stroke="#FFFDF9" stroke-width="3.5" stroke-linecap="round" opacity="0.6" />
-
-          <!-- Tier 3 -->
-          <path d="M165 144 L256 268 Q259 272 253 272 L77 272 Q71 272 74 268 Z" fill="url(#tierDark)" />
-          <path d="M80 269 Q116 261 154 270 Q196 261 250 269" stroke="#FFFDF9" stroke-width="3.2" stroke-linecap="round" opacity="0.58" />
-
-          <!-- Tier 2 -->
-          <path d="M165 96 L234 206 Q237 210 231 210 L99 210 Q93 210 96 206 Z" fill="url(#tierLight)" />
-          <path d="M103 207 Q138 200 165 208 Q196 200 228 207" stroke="#FFFDF9" stroke-width="2.8" stroke-linecap="round" opacity="0.55" />
-
-          <!-- Tier 1 (top) -->
-          <path d="M165 56 L212 146 Q215 150 209 150 L121 150 Q115 150 118 146 Z" fill="url(#tierMid)" />
-        </g>
-
-        <!-- Delicate Cream & Blush Garland Ribbons -->
-        <path d="M126 135 Q165 152 204 134" stroke="#FBF3E4" stroke-width="2.4" stroke-dasharray="1 0" stroke-linecap="round" opacity="0.82" />
-        <path d="M104 192 Q165 218 226 190" stroke="#F7CBD6" stroke-width="2.6" stroke-linecap="round" opacity="0.86" />
-        <path d="M84 252 Q165 284 246 250" stroke="#FFFDF9" stroke-width="2.6" stroke-linecap="round" opacity="0.82" />
-        <path d="M62 316 Q165 352 268 314" stroke="#F7CBD6" stroke-width="2.8" stroke-linecap="round" opacity="0.85" />
-        <path d="M44 374 Q165 412 286 372" stroke="#FBF3E4" stroke-width="2.8" stroke-linecap="round" opacity="0.8" />
-
-        <!-- Star Glow & Top Star (Cream / White / Soft Pink tint) — Clickable Easter Egg -->
-        <g id="treeStarBtn" class="tree-star-btn" role="button" tabindex="0" aria-label="Make a Christmas wish">
-          <circle cx="165" cy="44" r="34" fill="url(#starGlow)" class="star-halo" />
-          <path class="tree-star" d="M165 18 L171.5 34.5 L189 35.8 L175.5 47 L179.8 64 L165 54.8 L150.2 64 L154.5 47 L141 35.8 L158.5 34.5 Z" fill="#FFFDF7" stroke="#E5A2B4" stroke-width="1.5" stroke-linejoin="round" />
-        </g>
-
-        <!-- Ornaments: Red, Pink, White, Cream -->
-        <g class="ornaments">
-          <!-- Tier 1 -->
-          <circle cx="152" cy="116" r="6" fill="#B5222E" />
-          <circle cx="150" cy="114" r="1.8" fill="#FFFFFF" opacity="0.55" />
-          <circle cx="180" cy="126" r="5.5" fill="#F29EB4" />
-          <circle cx="178" cy="124" r="1.6" fill="#FFFFFF" opacity="0.65" />
-
-          <!-- Tier 2 -->
-          <circle cx="132" cy="176" r="7" fill="#FFFDF9" />
-          <circle cx="168" cy="168" r="6.5" fill="#D95C7A" />
-          <circle cx="166" cy="166" r="1.8" fill="#FFFFFF" opacity="0.55" />
-          <circle cx="198" cy="184" r="7" fill="#9E1B24" />
-          <circle cx="196" cy="182" r="2" fill="#FFFFFF" opacity="0.5" />
-
-          <!-- Tier 3 -->
-          <circle cx="114" cy="236" r="7.5" fill="#F4B2C2" />
-          <circle cx="112" cy="234" r="2" fill="#FFFFFF" opacity="0.65" />
-          <circle cx="154" cy="244" r="8" fill="#B5222E" />
-          <circle cx="151.5" cy="241.5" r="2.2" fill="#FFFFFF" opacity="0.5" />
-          <circle cx="194" cy="230" r="7" fill="#FAF0DC" />
-          <circle cx="222" cy="248" r="7.5" fill="#D95C7A" />
-          <circle cx="220" cy="246" r="2" fill="#FFFFFF" opacity="0.55" />
-
-          <!-- Tier 4 -->
-          <circle cx="94" cy="300" r="8" fill="#9E1B24" />
-          <circle cx="91.5" cy="297.5" r="2.2" fill="#FFFFFF" opacity="0.5" />
-          <circle cx="136" cy="312" r="7.5" fill="#FFFFFF" />
-          <circle cx="176" cy="296" r="8.5" fill="#F29EB4" />
-          <circle cx="173.5" cy="293.5" r="2.2" fill="#FFFFFF" opacity="0.65" />
-          <circle cx="216" cy="312" r="8" fill="#B5222E" />
-          <circle cx="213.5" cy="309.5" r="2.2" fill="#FFFFFF" opacity="0.5" />
-          <circle cx="246" cy="298" r="7" fill="#FAF0DC" />
+        <!-- Lush Scalloped Organic Pine Boughs (6 Layered Tiers) -->
+        <g filter="url(#boughShadow)">
+          <!-- Tier 6 (Full Bottom Boughs) -->
+          <path d="M220 392
+                   C268 418 338 462 406 508
+                   C412 513 406 526 392 522
+                   C368 515 352 529 332 525
+                   C306 519 292 534 268 529
+                   C244 524 236 535 220 532
+                   C204 535 196 524 172 529
+                   C148 534 134 519 108 525
+                   C88 529 72 515 48 522
+                   C34 526 28 513 34 508
+                   C102 462 172 418 220 392 Z" fill="url(#pineDeep)" />
+          <!-- Soft Snow Frosting on Tier 6 Tips -->
+          <path d="M44 514 Q74 506 104 518 Q140 508 176 520 Q220 512 264 520 Q300 508 336 518 Q368 506 396 514" stroke="#FFFDF9" stroke-width="4.5" stroke-linecap="round" opacity="0.62" />
 
           <!-- Tier 5 -->
-          <circle cx="76" cy="366" r="8.5" fill="#F4B2C2" />
-          <circle cx="73.5" cy="363.5" r="2.3" fill="#FFFFFF" opacity="0.65" />
-          <circle cx="122" cy="372" r="9" fill="#9E1B24" />
-          <circle cx="119.5" cy="369.5" r="2.4" fill="#FFFFFF" opacity="0.5" />
-          <circle cx="166" cy="360" r="8" fill="#FFFDF9" />
-          <circle cx="208" cy="376" r="8.5" fill="#D95C7A" />
-          <circle cx="205.5" cy="373.5" r="2.3" fill="#FFFFFF" opacity="0.55" />
-          <circle cx="254" cy="364" r="8.5" fill="#B5222E" />
-          <circle cx="251.5" cy="361.5" r="2.3" fill="#FFFFFF" opacity="0.5" />
+          <path d="M220 322
+                   C264 348 326 392 384 436
+                   C390 441 384 453 370 449
+                   C346 442 330 456 308 451
+                   C282 445 268 459 246 454
+                   C232 451 226 457 220 455
+                   C214 457 208 451 194 454
+                   C172 459 158 445 132 451
+                   C110 456 94 442 70 449
+                   C56 453 50 441 56 436
+                   C114 392 176 348 220 322 Z" fill="url(#pineMid)" />
+          <path d="M66 441 Q100 432 134 443 Q176 435 220 445 Q264 435 306 443 Q342 432 374 441" stroke="#FFFDF9" stroke-width="4" stroke-linecap="round" opacity="0.58" />
+
+          <!-- Tier 4 -->
+          <path d="M220 254
+                   C260 278 312 318 358 362
+                   C364 367 358 378 345 374
+                   C322 368 308 381 286 376
+                   C262 370 248 382 220 378
+                   C192 382 178 370 154 376
+                   C132 381 118 368 95 374
+                   C82 378 76 367 82 362
+                   C128 318 180 278 220 254 Z" fill="url(#pineDeep)" />
+          <path d="M92 367 Q128 358 164 369 Q220 361 276 369 Q314 358 348 367" stroke="#FFFDF9" stroke-width="3.6" stroke-linecap="round" opacity="0.55" />
+
+          <!-- Tier 3 -->
+          <path d="M220 190
+                   C254 214 296 250 330 290
+                   C336 296 330 306 318 302
+                   C296 295 280 308 258 303
+                   C238 299 229 306 220 304
+                   C211 306 202 299 182 303
+                   C160 308 144 295 122 302
+                   C110 306 104 296 110 290
+                   C144 250 186 214 220 190 Z" fill="url(#pineLight)" />
+          <path d="M120 295 Q156 287 190 296 Q220 290 250 296 Q286 287 320 295" stroke="#FFFDF9" stroke-width="3.2" stroke-linecap="round" opacity="0.52" />
+
+          <!-- Tier 2 -->
+          <path d="M220 130
+                   C248 152 280 184 304 218
+                   C309 224 303 233 292 229
+                   C272 223 258 234 238 230
+                   C226 228 223 232 220 231
+                   C217 232 214 228 202 230
+                   C182 234 168 223 148 229
+                   C137 233 131 224 136 218
+                   C160 184 192 152 220 130 Z" fill="url(#pineMid)" />
+          <path d="M146 222 Q182 215 220 224 Q258 215 294 222" stroke="#FFFDF9" stroke-width="2.8" stroke-linecap="round" opacity="0.5" />
+
+          <!-- Tier 1 (Crown) -->
+          <path d="M220 74
+                   C240 96 262 126 276 154
+                   C280 160 274 167 265 164
+                   C249 158 236 167 220 164
+                   C204 167 191 158 175 164
+                   C166 167 160 160 164 154
+                   C178 126 200 96 220 74 Z" fill="url(#pineLight)" />
         </g>
 
-        <!-- Twinkling Fairy Bulbs on Tree -->
+        <!-- Delicate Cream Pearl Bead Garlands (Pinterest Scandi-Coquette Touch) -->
+        <g stroke-linecap="round" fill="none">
+          <path d="M174 148 Q220 170 266 146" stroke="#FFF9EE" stroke-width="4.2" stroke-dasharray="0.1 10" opacity="0.92" />
+          <path d="M144 210 Q220 242 296 208" stroke="#FBD7E1" stroke-width="4.5" stroke-dasharray="0.1 11" opacity="0.92" />
+          <path d="M116 282 Q220 322 324 280" stroke="#FFF9EE" stroke-width="4.8" stroke-dasharray="0.1 12" opacity="0.92" />
+          <path d="M88 356 Q220 402 352 354" stroke="#FBD7E1" stroke-width="5" stroke-dasharray="0.1 12.5" opacity="0.92" />
+          <path d="M62 432 Q220 484 378 430" stroke="#FFF9EE" stroke-width="5.2" stroke-dasharray="0.1 13" opacity="0.92" />
+          <path d="M44 504 Q220 554 396 502" stroke="#FBD7E1" stroke-width="5.2" stroke-dasharray="0.1 13.5" opacity="0.88" />
+        </g>
+
+        <!-- Warm Bokeh Fairy Lights Nestled in Boughs -->
         <g class="tree-twinkles">
-          <circle class="twinkle t1" cx="166" cy="96" r="3" fill="#FFFDF8" />
-          <circle class="twinkle t2" cx="144" cy="148" r="2.8" fill="#FBD6E0" />
-          <circle class="twinkle t3" cx="186" cy="158" r="3" fill="#FFFDF8" />
-          <circle class="twinkle t1" cx="124" cy="208" r="3" fill="#FFFDF8" />
-          <circle class="twinkle t2" cx="208" cy="216" r="2.8" fill="#FBD6E0" />
-          <circle class="twinkle t3" cx="144" cy="276" r="3.2" fill="#FFFDF8" />
-          <circle class="twinkle t1" cx="192" cy="268" r="3" fill="#FBD6E0" />
-          <circle class="twinkle t2" cx="104" cy="338" r="3.2" fill="#FFFDF8" />
-          <circle class="twinkle t3" cx="234" cy="336" r="3" fill="#FBD6E0" />
-          <circle class="twinkle t1" cx="148" cy="346" r="3" fill="#FFFDF8" />
+          <circle class="twinkle t1" cx="204" cy="126" r="10" fill="url(#lightHalo)" />
+          <circle class="twinkle t1" cx="204" cy="126" r="3" fill="#FFFDF8" />
+
+          <circle class="twinkle t2" cx="242" cy="168" r="10" fill="url(#lightHalo)" />
+          <circle class="twinkle t2" cx="242" cy="168" r="3" fill="#FCE0E8" />
+
+          <circle class="twinkle t3" cx="176" cy="204" r="11" fill="url(#lightHalo)" />
+          <circle class="twinkle t3" cx="176" cy="204" r="3.2" fill="#FFFDF8" />
+
+          <circle class="twinkle t1" cx="268" cy="242" r="11" fill="url(#lightHalo)" />
+          <circle class="twinkle t1" cx="268" cy="242" r="3.2" fill="#FFFDF8" />
+
+          <circle class="twinkle t2" cx="152" cy="288" r="12" fill="url(#lightHalo)" />
+          <circle class="twinkle t2" cx="152" cy="288" r="3.4" fill="#FCE0E8" />
+
+          <circle class="twinkle t3" cx="222" cy="316" r="12" fill="url(#lightHalo)" />
+          <circle class="twinkle t3" cx="222" cy="316" r="3.5" fill="#FFFDF8" />
+
+          <circle class="twinkle t1" cx="304" cy="348" r="12" fill="url(#lightHalo)" />
+          <circle class="twinkle t1" cx="304" cy="348" r="3.4" fill="#FCE0E8" />
+
+          <circle class="twinkle t2" cx="122" cy="382" r="13" fill="url(#lightHalo)" />
+          <circle class="twinkle t2" cx="122" cy="382" r="3.5" fill="#FFFDF8" />
+
+          <circle class="twinkle t3" cx="256" cy="414" r="13" fill="url(#lightHalo)" />
+          <circle class="twinkle t3" cx="256" cy="414" r="3.6" fill="#FFFDF8" />
+
+          <circle class="twinkle t1" cx="336" cy="450" r="13" fill="url(#lightHalo)" />
+          <circle class="twinkle t1" cx="336" cy="450" r="3.5" fill="#FCE0E8" />
+
+          <circle class="twinkle t2" cx="92" cy="472" r="13" fill="url(#lightHalo)" />
+          <circle class="twinkle t2" cx="92" cy="472" r="3.5" fill="#FCE0E8" />
+
+          <circle class="twinkle t3" cx="198" cy="492" r="13" fill="url(#lightHalo)" />
+          <circle class="twinkle t3" cx="198" cy="492" r="3.5" fill="#FFFDF8" />
         </g>
 
-        <!-- Gift Boxes under the Tree (Red, Pink, Green, Cream, White) -->
+        <!-- Curated Glossy Ornaments (Red, Blush Pink, Cream, White) -->
+        <g class="ornaments">
+          <!-- Tier 1 & 2 -->
+          <circle cx="232" cy="134" r="7.5" fill="url(#baubleRed)" />
+          <circle cx="229.5" cy="131.5" r="2.2" fill="#FFFFFF" opacity="0.6" />
+
+          <circle cx="190" cy="186" r="8.5" fill="url(#baubleCream)" />
+          <circle cx="187.5" cy="183.5" r="2.2" fill="#FFFFFF" opacity="0.75" />
+
+          <circle cx="266" cy="204" r="9" fill="url(#baublePink)" />
+          <circle cx="263" cy="201" r="2.5" fill="#FFFFFF" opacity="0.65" />
+
+          <!-- Tier 3 -->
+          <circle cx="144" cy="264" r="9.5" fill="url(#baubleRed)" />
+          <circle cx="141" cy="261" r="2.6" fill="#FFFFFF" opacity="0.58" />
+
+          <circle cx="212" cy="262" r="10" fill="url(#baublePink)" />
+          <path d="M204 262 Q212 256 220 262" stroke="#FFFDF9" stroke-width="1.6" opacity="0.75" fill="none" />
+          <circle cx="209" cy="259" r="2.5" fill="#FFFFFF" opacity="0.6" />
+
+          <circle cx="294" cy="276" r="9.5" fill="url(#baubleCream)" />
+          <circle cx="291" cy="273" r="2.5" fill="#FFFFFF" opacity="0.75" />
+
+          <!-- Tier 4 -->
+          <circle cx="114" cy="346" r="10.5" fill="url(#baublePink)" />
+          <circle cx="111" cy="342.5" r="2.8" fill="#FFFFFF" opacity="0.65" />
+
+          <circle cx="186" cy="342" r="11" fill="url(#baubleRed)" />
+          <circle cx="182.5" cy="338.5" r="3" fill="#FFFFFF" opacity="0.58" />
+
+          <circle cx="264" cy="350" r="10" fill="url(#baubleCream)" />
+          <circle cx="261" cy="347" r="2.6" fill="#FFFFFF" opacity="0.75" />
+
+          <circle cx="328" cy="344" r="10.5" fill="url(#baubleRed)" />
+          <circle cx="324.5" cy="340.5" r="2.8" fill="#FFFFFF" opacity="0.58" />
+
+          <!-- Tier 5 -->
+          <circle cx="88" cy="418" r="11" fill="url(#baubleCream)" />
+          <circle cx="84.5" cy="414.5" r="2.8" fill="#FFFFFF" opacity="0.8" />
+
+          <circle cx="158" cy="422" r="11.5" fill="url(#baublePink)" />
+          <circle cx="154.5" cy="418.5" r="3" fill="#FFFFFF" opacity="0.68" />
+
+          <circle cx="234" cy="426" r="12" fill="url(#baubleRed)" />
+          <circle cx="230" cy="422" r="3.2" fill="#FFFFFF" opacity="0.58" />
+
+          <circle cx="308" cy="416" r="11" fill="url(#baublePink)" />
+          <circle cx="304.5" cy="412.5" r="2.8" fill="#FFFFFF" opacity="0.65" />
+
+          <circle cx="358" cy="426" r="10.5" fill="url(#baubleCream)" />
+          <circle cx="355" cy="423" r="2.6" fill="#FFFFFF" opacity="0.78" />
+
+          <!-- Tier 6 -->
+          <circle cx="64" cy="494" r="11.5" fill="url(#baubleRed)" />
+          <circle cx="60.5" cy="490.5" r="3" fill="#FFFFFF" opacity="0.58" />
+
+          <circle cx="136" cy="500" r="11" fill="url(#baubleCream)" />
+          <circle cx="132.5" cy="496.5" r="2.8" fill="#FFFFFF" opacity="0.8" />
+
+          <circle cx="218" cy="504" r="12" fill="url(#baublePink)" />
+          <circle cx="214" cy="500" r="3.2" fill="#FFFFFF" opacity="0.68" />
+
+          <circle cx="294" cy="498" r="11.5" fill="url(#baubleRed)" />
+          <circle cx="290.5" cy="494.5" r="3" fill="#FFFFFF" opacity="0.58" />
+
+          <circle cx="368" cy="494" r="11.5" fill="url(#baublePink)" />
+          <circle cx="364.5" cy="490.5" r="3" fill="#FFFFFF" opacity="0.65" />
+        </g>
+
+        <!-- Pinterest-Style Velvet Satin Ribbon Bows Tied on Branches (Blush Pink & Festive Red) -->
+        <g class="tree-bows">
+          <!-- Bow 1 (Blush Pink, upper right) -->
+          <g transform="translate(248, 174) rotate(8)">
+            <path d="M0 0 C-12 -10 -22 -4 -18 5 C-14 11 -4 6 0 2" fill="#F5B4C5" stroke="#D65A79" stroke-width="1" />
+            <path d="M0 0 C12 -10 22 -4 18 5 C14 11 4 6 0 2" fill="#F5B4C5" stroke="#D65A79" stroke-width="1" />
+            <path d="M-2 3 C-6 14 -10 22 -13 28 M2 3 C6 15 9 22 12 29" stroke="#F5B4C5" stroke-width="3.2" stroke-linecap="round" />
+            <circle cx="0" cy="1.5" r="3.4" fill="#E88AA3" />
+          </g>
+
+          <!-- Bow 2 (Festive Red, mid-left) -->
+          <g transform="translate(174, 244) rotate(-9)">
+            <path d="M0 0 C-14 -11 -25 -4 -20 6 C-15 12 -4 6 0 2" fill="#B5222E" stroke="#7E121B" stroke-width="1" />
+            <path d="M0 0 C14 -11 25 -4 20 6 C15 12 4 6 0 2" fill="#B5222E" stroke="#7E121B" stroke-width="1" />
+            <path d="M-2 3 C-7 16 -12 26 -15 34 M2 3 C7 16 11 26 14 35" stroke="#B5222E" stroke-width="3.6" stroke-linecap="round" />
+            <circle cx="0" cy="1.5" r="3.8" fill="#8C151F" />
+          </g>
+
+          <!-- Bow 3 (Blush Pink, center-right) -->
+          <g transform="translate(274, 314) rotate(7)">
+            <path d="M0 0 C-15 -12 -27 -5 -22 6 C-16 13 -5 7 0 2" fill="#F7C4D2" stroke="#D65A79" stroke-width="1" />
+            <path d="M0 0 C15 -12 27 -5 22 6 C16 13 5 7 0 2" fill="#F7C4D2" stroke="#D65A79" stroke-width="1" />
+            <path d="M-2 3 C-8 18 -13 28 -16 38 M2 3 C7 18 12 28 15 38" stroke="#F7C4D2" stroke-width="3.8" stroke-linecap="round" />
+            <circle cx="0" cy="1.5" r="4" fill="#E589A2" />
+          </g>
+
+          <!-- Bow 4 (Festive Red, lower-left) -->
+          <g transform="translate(142, 386) rotate(-8)">
+            <path d="M0 0 C-15 -12 -27 -5 -22 6 C-16 13 -5 7 0 2" fill="#A81D29" stroke="#781018" stroke-width="1" />
+            <path d="M0 0 C15 -12 27 -5 22 6 C16 13 5 7 0 2" fill="#A81D29" stroke="#781018" stroke-width="1" />
+            <path d="M-2 3 C-8 18 -13 30 -16 40 M2 3 C7 18 12 30 15 40" stroke="#A81D29" stroke-width="3.8" stroke-linecap="round" />
+            <circle cx="0" cy="1.5" r="4" fill="#82121C" />
+          </g>
+
+          <!-- Bow 5 (Cream-White with Blush trim, lower-center-right) -->
+          <g transform="translate(270, 456) rotate(6)">
+            <path d="M0 0 C-16 -12 -28 -5 -23 6 C-17 13 -5 7 0 2" fill="#FFFDF8" stroke="#E5A2B4" stroke-width="1.2" />
+            <path d="M0 0 C16 -12 28 -5 23 6 C17 13 5 7 0 2" fill="#FFFDF8" stroke="#E5A2B4" stroke-width="1.2" />
+            <path d="M-2 3 C-8 19 -13 31 -16 42 M2 3 C7 19 12 31 15 42" stroke="#FFFDF8" stroke-width="4" stroke-linecap="round" />
+            <circle cx="0" cy="1.5" r="4.2" fill="#F4C5D2" />
+          </g>
+        </g>
+
+        <!-- Vintage Radiant Star Topper (Clickable Easter Egg) -->
+        <g id="treeStarBtn" class="tree-star-btn" role="button" tabindex="0" aria-label="Make a Christmas wish">
+          <circle cx="220" cy="54" r="48" fill="url(#starGlow)" class="star-halo" />
+          <!-- Tiny surrounding sparkle glints -->
+          <path d="M174 38 L176 43 L181 45 L176 47 L174 52 L172 47 L167 45 L172 43 Z" fill="#F4B2C2" opacity="0.9" />
+          <path d="M268 34 L270 39 L275 41 L270 43 L268 48 L266 43 L261 41 L266 39 Z" fill="#FFFDF8" opacity="0.95" />
+          <path d="M220 12 L222 17 L227 19 L222 21 L220 26 L218 21 L213 19 L218 17 Z" fill="#F4B2C2" opacity="0.85" />
+          <!-- 8-point layered vintage star -->
+          <path class="tree-star" filter="url(#softGlow)" d="M220 24 L227.5 43.5 L248 45.2 L232.2 58.6 L237.2 78.8 L220 67.6 L202.8 78.8 L207.8 58.6 L192 45.2 L212.5 43.5 Z" fill="#FFFDF7" stroke="#E29BAE" stroke-width="1.8" stroke-linejoin="round" />
+          <circle cx="220" cy="54" r="5" fill="#F8D2DC" opacity="0.85" />
+        </g>
+
+        <!-- Pinterest-Style Wrapped Gifts Beneath the Tree -->
         <g class="tree-gifts">
-          <!-- Left Red Gift with Cream Ribbon -->
-          <rect x="64" y="406" width="44" height="36" rx="3" fill="#A81D29" />
-          <rect x="61" y="400" width="50" height="9" rx="2" fill="#BF2432" />
-          <rect x="82" y="400" width="8" height="42" fill="#FBF3E4" />
-          <path d="M86 400 C78 390, 72 396, 82 400 M86 400 C94 390, 100 396, 90 400" stroke="#FBF3E4" stroke-width="2.6" stroke-linecap="round" fill="none" />
+          <!-- Left Evergreen Gift with Blush Pink Ribbon -->
+          <rect x="66" y="534" width="56" height="44" rx="4" fill="#215A3D" />
+          <rect x="62" y="527" width="64" height="11" rx="2.5" fill="#2B704C" />
+          <rect x="90" y="527" width="9" height="51" fill="#F8C8D5" />
+          <path d="M94.5 527 C84 514 76 521 89 527 M94.5 527 C105 514 113 521 100 527" stroke="#F8C8D5" stroke-width="3" stroke-linecap="round" fill="none" />
 
-          <!-- Blush Pink Gift with Evergreen Ribbon -->
-          <rect x="114" y="416" width="32" height="28" rx="3" fill="#F5C3D0" />
-          <rect x="112" y="411" width="36" height="7" rx="2" fill="#FAD2DC" />
-          <rect x="127" y="411" width="6" height="33" fill="#235E40" />
-          <path d="M130 411 C124 403, 119 408, 127 411 M130 411 C136 403, 141 408, 133 411" stroke="#235E40" stroke-width="2.2" stroke-linecap="round" fill="none" />
+          <!-- Cream Polka-Dot Gift with Festive Red Ribbon -->
+          <rect x="130" y="544" width="48" height="36" rx="4" fill="#FFFDF8" stroke="#E8D8C3" stroke-width="1.2" />
+          <circle cx="141" cy="557" r="2.2" fill="#E88AA3" opacity="0.7" />
+          <circle cx="141" cy="570" r="2.2" fill="#A31B26" opacity="0.65" />
+          <circle cx="167" cy="557" r="2.2" fill="#A31B26" opacity="0.65" />
+          <circle cx="167" cy="570" r="2.2" fill="#E88AA3" opacity="0.7" />
+          <rect x="127" y="538" width="54" height="9" rx="2" fill="#FBF2E4" stroke="#E8D8C3" stroke-width="1.2" />
+          <rect x="150" y="538" width="8" height="42" fill="#A31B26" />
+          <path d="M154 538 C145 527 138 533 149 538 M154 538 C163 527 170 533 159 538" stroke="#A31B26" stroke-width="2.8" stroke-linecap="round" fill="none" />
 
-          <!-- Cream White Tall Gift with Berry Pink Ribbon -->
-          <rect x="190" y="408" width="34" height="35" rx="3" fill="#FFFDF9" stroke="#E8DDD0" stroke-width="1" />
-          <rect x="188" y="403" width="38" height="7" rx="2" fill="#FBF2E6" stroke="#E8DDD0" stroke-width="1" />
-          <rect x="204" y="403" width="6" height="40" fill="#D95C7A" />
-          <path d="M207 403 C200 394, 195 399, 204 403 M207 403 C214 394, 219 399, 210 403" stroke="#D95C7A" stroke-width="2.2" stroke-linecap="round" fill="none" />
+          <!-- Blush Pink Striped Gift with Evergreen Ribbon -->
+          <rect x="242" y="536" width="54" height="44" rx="4" fill="#F8CCD7" />
+          <line x1="254" y1="536" x2="254" y2="580" stroke="#FFFDF9" stroke-width="2.5" opacity="0.55" />
+          <line x1="284" y1="536" x2="284" y2="580" stroke="#FFFDF9" stroke-width="2.5" opacity="0.55" />
+          <rect x="239" y="529" width="60" height="10" rx="2.5" fill="#FBDCE4" />
+          <rect x="265" y="529" width="8" height="51" fill="#215A3D" />
+          <path d="M269 529 C259 517 252 524 264 529 M269 529 C279 517 286 524 274 529" stroke="#215A3D" stroke-width="2.8" stroke-linecap="round" fill="none" />
 
-          <!-- Evergreen Gift with Soft Pink Ribbon -->
-          <rect x="230" y="414" width="38" height="30" rx="3" fill="#235E40" />
-          <rect x="228" y="409" width="42" height="7" rx="2" fill="#2D7450" />
-          <rect x="246" y="409" width="6" height="35" fill="#F7C8D4" />
-          <path d="M249 409 C242 401, 237 405, 246 409 M249 409 C256 401, 261 405, 252 409" stroke="#F7C8D4" stroke-width="2.2" stroke-linecap="round" fill="none" />
+          <!-- Festive Red Tall Gift with Cream Ribbon -->
+          <rect x="304" y="530" width="52" height="50" rx="4" fill="#A31B26" />
+          <rect x="300" y="523" width="60" height="11" rx="2.5" fill="#BF2432" />
+          <rect x="326" y="523" width="9" height="57" fill="#FBF3E4" />
+          <path d="M330.5 523 C320 510 312 517 325 523 M330.5 523 C341 510 349 517 336 523" stroke="#FBF3E4" stroke-width="3" stroke-linecap="round" fill="none" />
+
+          <!-- Small White & Berry Pink Front Box -->
+          <rect x="192" y="556" width="40" height="27" rx="3.5" fill="#FFFFFF" stroke="#EBD5DC" stroke-width="1.2" />
+          <rect x="190" y="551" width="44" height="7" rx="2" fill="#FDF7F9" stroke="#EBD5DC" stroke-width="1.2" />
+          <rect x="209" y="551" width="6" height="32" fill="#D65A79" />
+          <path d="M212 551 C205 543 200 547 208 551 M212 551 C219 543 224 547 216 551" stroke="#D65A79" stroke-width="2.4" stroke-linecap="round" fill="none" />
         </g>
       </svg>
     </div>
