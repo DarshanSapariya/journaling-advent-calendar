@@ -120,12 +120,12 @@ body {
 /* ---------- Single Large Christmas Tree (Right Side) ---------- */
 .tree-scene {
   position: fixed;
-  right: -34px;
-  bottom: -6px;
+  right: -28px;
+  bottom: -12px;
   width: auto;
   pointer-events: none;
   z-index: 14;
-  opacity: 0.98;
+  opacity: 0.99;
 }
 
 .tree-star-btn {
@@ -138,7 +138,7 @@ body {
 }
 
 .christmas-tree {
-  height: clamp(510px, 73vh, 690px);
+  height: clamp(640px, 88vh, 880px);
   width: auto;
   display: block;
 }
@@ -351,8 +351,8 @@ body {
 /* ---------- Scattered Envelope Desk ---------- */
 .desk-shell {
   width: 100%;
-  max-width: 1240px;
-  padding-right: clamp(0px, 12vw, 185px);
+  max-width: 1260px;
+  padding-right: clamp(0px, 14vw, 220px);
   position: relative;
   z-index: 20;
   flex: 1;
@@ -1377,12 +1377,12 @@ body {
   }
 
   .tree-scene {
-    right: -46px;
-    opacity: 0.92;
+    right: -38px;
+    opacity: 0.94;
   }
 
   .christmas-tree {
-    height: clamp(390px, 58vh, 520px);
+    height: clamp(480px, 74vh, 660px);
   }
 }
 
@@ -1425,8 +1425,8 @@ body {
     position: relative;
     right: auto;
     bottom: auto;
-    width: 260px;
-    margin: 12px auto -8px;
+    width: min(330px, 84vw);
+    margin: 14px auto -8px;
     order: 4;
     opacity: 1;
   }
