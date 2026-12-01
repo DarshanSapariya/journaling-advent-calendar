@@ -763,7 +763,15 @@
           </span>
           <span class="env-check" aria-hidden="true">✓</span>
         </span>
-        <span class="env-seal">${day}</span>
+        <span class="env-seal">
+          <svg class="env-heart-svg" viewBox="0 0 56 52" aria-hidden="true">
+            <path class="heart-shade" d="M28 50 C26.6 48.9 5.5 34.4 4 19.4 C2.9 9.5 10.3 3.5 18.4 3.5 C23.3 3.5 26.5 6.3 28 9.4 C29.5 6.3 32.7 3.5 37.6 3.5 C45.7 3.5 53.1 9.5 52 19.4 C50.5 34.4 29.4 48.9 28 50 Z" />
+            <path class="heart-fill" d="M28 47.6 C26.7 46.5 6.8 32.8 5.4 18.8 C4.4 9.8 11.1 4.4 18.6 4.4 C23.2 4.4 26.4 7 28 10 C29.6 7 32.8 4.4 37.4 4.4 C44.9 4.4 51.6 9.8 50.6 18.8 C49.2 32.8 29.3 46.5 28 47.6 Z" />
+            <path d="M28 43.2 C27 42.3 10.8 30.8 9.7 19.1 C8.9 12.1 14 7.8 19.6 7.8 C23.3 7.8 26.1 10 28 12.8 C29.9 10 32.7 7.8 36.4 7.8 C42 7.8 47.1 12.1 46.3 19.1 C45.2 30.8 29 42.3 28 43.2 Z" fill="none" stroke="rgba(255,253,248,0.34)" stroke-width="1.25" />
+            <ellipse cx="16.5" cy="12.5" rx="4.2" ry="2.1" transform="rotate(-26 16.5 12.5)" fill="rgba(255,255,255,0.24)" />
+          </svg>
+          <span class="env-seal-num">${day}</span>
+        </span>
       `;
 
       // Smooth hover lift preserving base rotation

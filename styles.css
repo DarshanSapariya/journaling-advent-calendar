@@ -120,9 +120,9 @@ body {
 /* ---------- Single Large Christmas Tree (Right Side) ---------- */
 .tree-scene {
   position: fixed;
-  right: -54px;
-  bottom: -10px;
-  width: clamp(330px, 31vw, 470px);
+  right: -34px;
+  bottom: -6px;
+  width: auto;
   pointer-events: none;
   z-index: 14;
   opacity: 0.98;
@@ -138,8 +138,8 @@ body {
 }
 
 .christmas-tree {
-  width: 100%;
-  height: auto;
+  height: clamp(510px, 73vh, 690px);
+  width: auto;
   display: block;
 }
 
@@ -351,8 +351,8 @@ body {
 /* ---------- Scattered Envelope Desk ---------- */
 .desk-shell {
   width: 100%;
-  max-width: 1220px;
-  padding-right: clamp(0px, 9vw, 130px);
+  max-width: 1240px;
+  padding-right: clamp(0px, 12vw, 185px);
   position: relative;
   z-index: 20;
   flex: 1;
@@ -469,66 +469,64 @@ body {
   background: var(--green-paper-flap);
 }
 
-/* Sculpted Wax Seal — Center ("Heart") of the Envelope */
+/* Sculpted Heart Wax Seal — Center of the Envelope */
 .env-seal {
   position: absolute;
-  top: 53%;
+  top: 54%;
   left: 50%;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  width: 54px;
+  height: 50px;
   transform: translate(-50%, -50%);
   display: flex;
   align-items: center;
   justify-content: center;
+  z-index: 4;
+  filter: drop-shadow(0 4px 6px rgba(34, 12, 16, 0.3)) drop-shadow(0 1px 2px rgba(34, 12, 16, 0.2));
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
+}
+
+.env-heart-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.env-seal-num {
+  position: relative;
+  z-index: 2;
   font-family: var(--font-serif);
-  font-size: 16.5px;
+  font-size: 15.5px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: #FFFDF9;
-  z-index: 4;
-  box-shadow:
-    0 4px 10px rgba(34, 12, 16, 0.32),
-    0 1px 2px rgba(34, 12, 16, 0.22),
-    inset 0 -3px 5px rgba(0, 0, 0, 0.28),
-    inset 0 2px 4px rgba(255, 255, 255, 0.3);
-  transition: transform 220ms ease, box-shadow 220ms ease;
-}
-
-.env-seal::before {
-  content: "";
-  position: absolute;
-  inset: 4px;
-  border-radius: 50%;
-  border: 1.25px solid rgba(255, 253, 248, 0.34);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18);
+  transform: translateY(-2px);
+  text-shadow: 0 1px 2px rgba(34, 10, 14, 0.32);
   pointer-events: none;
 }
 
-.env-seal::after {
-  content: "";
-  position: absolute;
-  top: 5px;
-  left: 9px;
-  width: 12px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  transform: rotate(-22deg);
-  pointer-events: none;
+/* Heart Seal Wax Fill Colors: Festive Red, Evergreen, Berry Pink */
+.envelope.seal-red .heart-fill {
+  fill: #A81C28;
+}
+.envelope.seal-red .heart-shade {
+  fill: #7C1019;
 }
 
-/* Seal Colors: Festive Red, Evergreen, Berry Pink */
-.envelope.seal-red .env-seal {
-  background: radial-gradient(circle at 35% 30%, #C42533, var(--red) 62%, var(--red-dark));
+.envelope.seal-green .heart-fill {
+  fill: #225D3F;
+}
+.envelope.seal-green .heart-shade {
+  fill: #153D29;
 }
 
-.envelope.seal-green .env-seal {
-  background: radial-gradient(circle at 35% 30%, #2F7A54, var(--green) 62%, var(--green-dark));
+.envelope.seal-pink .heart-fill {
+  fill: #D65A79;
 }
-
-.envelope.seal-pink .env-seal {
-  background: radial-gradient(circle at 35% 30%, #EA7A96, var(--pink) 62%, var(--pink-dark));
+.envelope.seal-pink .heart-shade {
+  fill: #AE3B58;
 }
 
 /* Answered / Opened Indicator Dot */
@@ -1379,9 +1377,12 @@ body {
   }
 
   .tree-scene {
-    width: clamp(240px, 27vw, 330px);
-    right: -52px;
+    right: -46px;
     opacity: 0.92;
+  }
+
+  .christmas-tree {
+    height: clamp(390px, 58vh, 520px);
   }
 }
 
@@ -1412,19 +1413,27 @@ body {
   }
 
   .env-seal {
-    width: 34px;
-    height: 34px;
-    font-size: 13.5px;
+    width: 42px;
+    height: 39px;
+  }
+
+  .env-seal-num {
+    font-size: 13px;
   }
 
   .tree-scene {
     position: relative;
     right: auto;
     bottom: auto;
-    width: 240px;
-    margin: 10px auto -8px;
+    width: 260px;
+    margin: 12px auto -8px;
     order: 4;
     opacity: 1;
+  }
+
+  .christmas-tree {
+    width: 100%;
+    height: auto;
   }
 
   .footer {
